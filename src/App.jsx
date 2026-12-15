@@ -614,7 +614,15 @@ export default function App() {
     cutoffSubjectOptions = Array.from(formUniqueMap.values()).filter(Boolean).sort((a,b) => String(a?.grade || '').localeCompare(String(b?.grade || '')) || String(a?.subject || '').localeCompare(String(b?.subject || '')));
   } else if (vExam === '학기말고사') {
     const formUniqueMap = new Map();
-    const previousCutoffs = examCutoffs.filter(c => String(c.year) === vYear && String(c.semester) === vSem && (c.examName === '1차 정기시험' || c.examName === '2차 정기시험'));
+    const previousCutoffs = examCutoffs.filter(c =>
+      String(c.year) === vYear &&
+      String(c.semester) === vSem &&
+      (
+        c.examName === '1차 정기시험' ||
+        c.examName === '2차 정기시험' ||
+        (c.examName === '수행평가' && !c.isNotConducted)
+      )
+    );
     previousCutoffs.forEach(c => { if(c) formUniqueMap.set(`${c.grade || ''}|${c.subject || ''}`, { grade: c.grade, subject: c.subject }); });
     const formCutoffs = examCutoffs.filter(c => String(c.year) === vYear && String(c.semester) === vSem && String(c.examName) === '학기말고사');
     formCutoffs.forEach(c => { if(c) formUniqueMap.set(`${c.grade || ''}|${c.subject || ''}`, { grade: c.grade, subject: c.subject }); });
